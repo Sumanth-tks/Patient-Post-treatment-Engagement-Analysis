@@ -1,0 +1,36 @@
+# Secrets — never commit
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# ML models (large binaries)
+backend/app/ml/models/*.pkl
+backend/app/ml/models/metrics.json
+
+# Node
+node_modules/
+.next/
+frontend/.next/
+frontend/out/
+
+# Docker volumes (local data)
+pgdata/
+redisdata/
+ollamadata/
+miniodata/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp

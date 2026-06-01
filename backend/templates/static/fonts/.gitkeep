@@ -1,0 +1,2 @@
+Fonts are installed via the Docker image (fonts-noto, fonts-indic).
+No manual font files needed — WeasyPrint uses system fonts.

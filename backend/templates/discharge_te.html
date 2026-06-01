@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <title>డిశ్చార్జ్ సారాంశం</title>
+  <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div>
+      <h1>{{ hospital_name }}</h1>
+      <div style="font-size:10pt;margin-top:4px;opacity:0.85;">డిశ్చార్జ్ సారాంశం (Discharge Summary)</div>
+    </div>
+    <div class="meta">
+      <div><strong>రోగి:</strong> {{ patient_name }}</div>
+      {% if registration_number %}<div><strong>నమోదు సంఖ్య:</strong> {{ registration_number }}</div>{% endif %}
+      <div><strong>తేదీ:</strong> {{ discharge_date }}</div>
+      <div><strong>వైద్యుడు:</strong> Dr. {{ doctor_name }}</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>మీ ఆసుపత్రి వాసం గురించి</h2>
+    <p>{{ simplified_summary }}</p>
+  </div>
+
+  <div class="section">
+    <h2>మీ రోగనిర్ధారణ</h2>
+    <p>{{ diagnosis }}</p>
+  </div>
+
+  {% if medications %}
+  <div class="section">
+    <h2>మీ మందులు</h2>
+    <p style="margin-bottom:8px;font-size:10pt;color:#555;">అన్ని మందులను డాక్టర్ సూచించినట్లు తీసుకోండి. సలహా లేకుండా ఆపకండి.</p>
+    <table class="med-table">
+      <thead>
+        <tr>
+          <th>మందు పేరు</th>
+          <th>మోతాదు</th>
+          <th>ఎప్పుడు తీసుకోవాలి</th>
+          <th>ఎన్ని రోజులు</th>
+          <th>ప్రత్యేక సూచనలు</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for med in medications %}
+        <tr>
+          <td><strong>{{ med.drug_name }}</strong></td>
+          <td>{{ med.dose }}</td>
+          <td>{{ med.frequency }}</td>
+          <td>{% if med.duration_days %}{{ med.duration_days }} రోజులు{% else %}సూచించిన విధంగా{% endif %}</td>
+          <td>{{ med.instructions or '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% if activity_restrictions or dietary_instructions %}
+  <div class="section">
+    <h2>ఇంట్లో జాగ్రత్తలు</h2>
+    {% if activity_restrictions %}
+    <p><strong>శారీరక కార్యకలాపాలు:</strong> {{ activity_restrictions }}</p>
+    {% endif %}
+    {% if dietary_instructions %}
+    <p style="margin-top:6px;"><strong>ఆహారం:</strong> {{ dietary_instructions }}</p>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if warning_signs %}
+  <div class="warning-box">
+    <h2>⚠ ఈ లక్షణాలు కనిపిస్తే వెంటనే రండి</h2>
+    <p style="margin-top:6px;">{{ warning_signs }}</p>
+  </div>
+  {% endif %}
+
+  {% if appointment_date %}
+  <div class="appt-card">
+    <h2>📅 మీ తదుపరి అపాయింట్‌మెంట్</h2>
+    <div class="appt-detail">
+      <span>👨‍⚕️ Dr. {{ appointment_doctor }}</span>
+      <span>🏥 {{ appointment_department }}</span>
+      <span>📅 {{ appointment_date }}</span>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="footer">
+    {{ hospital_name }} &nbsp;|&nbsp; అత్యవసరం: {{ emergency_number }} &nbsp;|&nbsp;
+    ఈ పత్రం రోగి సందర్భం కోసం మాత్రమే.
+  </div>
+
+</div>
+</body>
+</html>

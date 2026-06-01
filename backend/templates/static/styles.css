@@ -1,0 +1,132 @@
+/* Fonts installed locally via fonts-noto, fonts-indic — no internet needed */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu',
+                 DejaVu Sans, Arial, sans-serif;
+    font-size: 11pt;
+    color: #1a1a2e;
+    line-height: 1.6;
+}
+
+.page { padding: 32px 40px; max-width: 800px; margin: 0 auto; }
+
+/* ── Header ── */
+.header {
+    background: linear-gradient(135deg, #1a5276 0%, #2980b9 100%);
+    color: white;
+    padding: 20px 32px;
+    border-radius: 6px 6px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.header h1 { font-size: 18pt; font-weight: 700; }
+.header .meta { text-align: right; font-size: 9pt; opacity: 0.9; }
+
+/* ── Section ── */
+.section {
+    margin: 18px 0;
+    padding: 14px 18px;
+    border-left: 4px solid #2980b9;
+    background: #f8fbff;
+    border-radius: 0 4px 4px 0;
+}
+.section h2 {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #1a5276;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ── Medication table ── */
+.med-table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+.med-table th {
+    background: #1a5276;
+    color: white;
+    padding: 7px 10px;
+    text-align: left;
+    font-weight: 600;
+}
+.med-table td { padding: 6px 10px; border-bottom: 1px solid #dde8f5; }
+.med-table tr:nth-child(even) td { background: #eef5ff; }
+
+/* ── Warning box ── */
+.warning-box {
+    background: #fef9e7;
+    border: 2px solid #f39c12;
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin: 18px 0;
+}
+.warning-box h2 { color: #d68910; }
+.warning-box ul { margin-left: 18px; margin-top: 6px; }
+.warning-box li { margin-bottom: 4px; }
+
+/* ── Appointment card ── */
+.appt-card {
+    background: #eafaf1;
+    border: 1px solid #27ae60;
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin: 18px 0;
+}
+.appt-card h2 { color: #1e8449; }
+.appt-detail { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+.appt-detail span {
+    background: white;
+    border: 1px solid #a9dfbf;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 10pt;
+}
+
+/* ── Footer ── */
+.footer {
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid #ddd;
+    font-size: 9pt;
+    color: #777;
+    text-align: center;
+}
+
+/* ── Invoice ── */
+.inv-header {
+    background: #1a5276;
+    color: white;
+    padding: 20px 32px;
+    border-radius: 6px 6px 0 0;
+}
+.inv-table { width: 100%; border-collapse: collapse; font-size: 10pt; margin-top: 12px; }
+.inv-table th {
+    background: #2c3e50;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+}
+.inv-table td { padding: 7px 12px; border-bottom: 1px solid #eee; }
+.inv-total {
+    text-align: right;
+    margin-top: 12px;
+    font-size: 11pt;
+}
+.inv-total .balance {
+    font-size: 14pt;
+    font-weight: 700;
+    color: #c0392b;
+}
+.inv-total .paid { color: #27ae60; }
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 9pt;
+    font-weight: 600;
+}
+.badge-pending { background: #fdebd0; color: #d35400; }
+.badge-paid    { background: #d5f5e3; color: #1e8449; }
+.badge-partial { background: #d6eaf8; color: #1a5276; }
